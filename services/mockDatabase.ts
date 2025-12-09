@@ -34,24 +34,24 @@ const MOCK_USERS: User[] = [
 
 const MOCK_ROOMS: Room[] = [
   // Floor 1 - Standard & Accessible
-  { roomId: 'r101', roomNumber: '101', type: RoomType.SINGLE, price: 100, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=1', description: 'Cozy single room with city view.' },
-  { roomId: 'r102', roomNumber: '102', type: RoomType.DOUBLE, price: 150, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=2', description: 'Spacious double room perfect for couples.' },
-  { roomId: 'r103', roomNumber: '103', type: RoomType.SUITE, price: 300, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=3', description: 'Luxury suite with private balcony and jacuzzi.' },
-  { roomId: 'r104', roomNumber: '104', type: RoomType.SINGLE, price: 100, status: RoomStatus.DIRTY, imageUrl: 'https://picsum.photos/400/300?random=4', description: 'Standard single room.' },
-  { roomId: 'r105', roomNumber: '105', type: RoomType.DOUBLE, price: 160, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=7', description: 'Modern double room with garden view.' },
-  { roomId: 'r106', roomNumber: '106', type: RoomType.SINGLE, price: 110, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=8', description: 'Quiet single room near the library.' },
+  { roomId: 'r101', roomNumber: '101', type: RoomType.SINGLE, price: 100, status: RoomStatus.AVAILABLE, imageUrl: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80', description: 'Cozy single room with city view.' },
+  { roomId: 'r102', roomNumber: '102', type: RoomType.DOUBLE, price: 150, status: RoomStatus.OCCUPIED, imageUrl: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80', description: 'Spacious double room perfect for couples.' },
+  { roomId: 'r103', roomNumber: '103', type: RoomType.SUITE, price: 300, status: RoomStatus.AVAILABLE, imageUrl: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80', description: 'Luxury suite with private balcony and jacuzzi.' },
+  { roomId: 'r104', roomNumber: '104', type: RoomType.SINGLE, price: 100, status: RoomStatus.DIRTY, imageUrl: 'https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&w=800&q=80', description: 'Standard single room.' },
+  { roomId: 'r105', roomNumber: '105', type: RoomType.DOUBLE, price: 160, status: RoomStatus.AVAILABLE, imageUrl: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80', description: 'Modern double room with garden view.' },
+  { roomId: 'r106', roomNumber: '106', type: RoomType.SINGLE, price: 110, status: RoomStatus.OCCUPIED, imageUrl: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80', description: 'Quiet single room near the library.' },
   
   // Floor 2 - Deluxe & Business
-  { roomId: 'r201', roomNumber: '201', type: RoomType.DELUXE, price: 220, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=5', description: 'Deluxe room with king size bed.' },
-  { roomId: 'r202', roomNumber: '202', type: RoomType.DOUBLE, price: 150, status: RoomStatus.MAINTENANCE, imageUrl: 'https://picsum.photos/400/300?random=6', description: 'Double room (Under Maintenance).' },
-  { roomId: 'r203', roomNumber: '203', type: RoomType.DELUXE, price: 230, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=9', description: 'Corner deluxe room with panoramic view.' },
-  { roomId: 'r204', roomNumber: '204', type: RoomType.SUITE, price: 350, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=10', description: 'Executive suite with meeting area.' },
-  { roomId: 'r205', roomNumber: '205', type: RoomType.SINGLE, price: 100, status: RoomStatus.DIRTY, imageUrl: 'https://picsum.photos/400/300?random=11', description: 'Economic single room.' },
+  { roomId: 'r201', roomNumber: '201', type: RoomType.DELUXE, price: 220, status: RoomStatus.AVAILABLE, imageUrl: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80', description: 'Deluxe room with king size bed.' },
+  { roomId: 'r202', roomNumber: '202', type: RoomType.DOUBLE, price: 150, status: RoomStatus.MAINTENANCE, imageUrl: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80', description: 'Double room (Under Maintenance).' },
+  { roomId: 'r203', roomNumber: '203', type: RoomType.DELUXE, price: 230, status: RoomStatus.OCCUPIED, imageUrl: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=800&q=80', description: 'Corner deluxe room with panoramic view.' },
+  { roomId: 'r204', roomNumber: '204', type: RoomType.SUITE, price: 350, status: RoomStatus.AVAILABLE, imageUrl: 'https://images.unsplash.com/photo-1590490359683-65813c23762d?auto=format&fit=crop&w=800&q=80', description: 'Executive suite with meeting area.' },
+  { roomId: 'r205', roomNumber: '205', type: RoomType.SINGLE, price: 100, status: RoomStatus.DIRTY, imageUrl: 'https://images.unsplash.com/photo-1631049552057-403cdb8f0658?auto=format&fit=crop&w=800&q=80', description: 'Economic single room.' },
   
   // Floor 3 - Premium & Suites
-  { roomId: 'r301', roomNumber: '301', type: RoomType.SUITE, price: 400, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=12', description: 'Presidential style suite.' },
-  { roomId: 'r302', roomNumber: '302', type: RoomType.DELUXE, price: 250, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=13', description: 'Deluxe room with ocean theme.' },
-  { roomId: 'r303', roomNumber: '303', type: RoomType.DOUBLE, price: 180, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=14', description: 'High floor double room.' },
+  { roomId: 'r301', roomNumber: '301', type: RoomType.SUITE, price: 400, status: RoomStatus.AVAILABLE, imageUrl: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80', description: 'Presidential style suite.' },
+  { roomId: 'r302', roomNumber: '302', type: RoomType.DELUXE, price: 250, status: RoomStatus.OCCUPIED, imageUrl: 'https://images.unsplash.com/photo-1560185127-6a6a4d700346?auto=format&fit=crop&w=800&q=80', description: 'Deluxe room with ocean theme.' },
+  { roomId: 'r303', roomNumber: '303', type: RoomType.DOUBLE, price: 180, status: RoomStatus.AVAILABLE, imageUrl: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80', description: 'High floor double room.' },
 ];
 
 const MOCK_BOOKINGS: Booking[] = [
