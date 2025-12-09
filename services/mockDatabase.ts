@@ -1,28 +1,89 @@
 import { Booking, BookingStatus, Room, RoomStatus, RoomType, User, UserRole, Payment, PaymentStatus } from '../types';
 import { addDays, format, subMonths } from 'date-fns';
 
-// Initial Mock Data
+// --- Expanded Mock Data ---
+
 const MOCK_USERS: User[] = [
+  // Staff - Admin & Management
   { id: 'u1', name: 'Alice Admin', email: 'admin@luxstay.com', role: UserRole.ADMIN },
+  { id: 'u5', name: 'Marcus Manager', email: 'manager@luxstay.com', role: UserRole.MANAGER },
+  
+  // Staff - Reception
   { id: 'u2', name: 'Bob Reception', email: 'reception@luxstay.com', role: UserRole.RECEPTIONIST },
+  { id: 'u6', name: 'Jennifer Frontdesk', email: 'jennifer@luxstay.com', role: UserRole.RECEPTIONIST },
+  { id: 'u7', name: 'David Nightshift', email: 'david@luxstay.com', role: UserRole.RECEPTIONIST },
+
+  // Staff - Housekeeping
   { id: 'u3', name: 'Charlie Clean', email: 'housekeeping@luxstay.com', role: UserRole.HOUSEKEEPING },
+  { id: 'u8', name: 'Maria Maid', email: 'maria@luxstay.com', role: UserRole.HOUSEKEEPING },
+  { id: 'u9', name: 'Elena Staff', email: 'elena@luxstay.com', role: UserRole.HOUSEKEEPING },
+
+  // Customers - VIPs & Regulars
   { id: 'u4', name: 'Dave Customer', email: 'dave@gmail.com', role: UserRole.CUSTOMER, phone: '555-0101' },
+  { id: 'u10', name: 'John Smith', email: 'john.smith@example.com', role: UserRole.CUSTOMER, phone: '555-1023' },
+  { id: 'u11', name: 'Emily Blunt', email: 'emily.b@example.com', role: UserRole.CUSTOMER, phone: '555-4829' },
+  { id: 'u12', name: 'Michael Chen', email: 'm.chen@techcorp.com', role: UserRole.CUSTOMER, phone: '555-9922' },
+  { id: 'u13', name: 'Jessica Pearson', email: 'jessica@lawfirm.com', role: UserRole.CUSTOMER, phone: '555-1111' },
+  { id: 'u14', name: 'Harvey Specter', email: 'harvey@lawfirm.com', role: UserRole.CUSTOMER, phone: '555-2222' },
+  { id: 'u15', name: 'Louis Litt', email: 'louis@lawfirm.com', role: UserRole.CUSTOMER, phone: '555-3333' },
+  { id: 'u16', name: 'Rachel Zane', email: 'rachel@lawfirm.com', role: UserRole.CUSTOMER, phone: '555-4444' },
+  { id: 'u17', name: 'Donna Paulsen', email: 'donna@lawfirm.com', role: UserRole.CUSTOMER, phone: '555-5555' },
+  { id: 'u18', name: 'Walter White', email: 'walter@chemistry.com', role: UserRole.CUSTOMER, phone: '555-6666' },
+  { id: 'u19', name: 'Jesse Pinkman', email: 'jesse@yo.com', role: UserRole.CUSTOMER, phone: '555-7777' },
 ];
 
 const MOCK_ROOMS: Room[] = [
+  // Floor 1 - Standard & Accessible
   { roomId: 'r101', roomNumber: '101', type: RoomType.SINGLE, price: 100, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=1', description: 'Cozy single room with city view.' },
   { roomId: 'r102', roomNumber: '102', type: RoomType.DOUBLE, price: 150, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=2', description: 'Spacious double room perfect for couples.' },
   { roomId: 'r103', roomNumber: '103', type: RoomType.SUITE, price: 300, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=3', description: 'Luxury suite with private balcony and jacuzzi.' },
   { roomId: 'r104', roomNumber: '104', type: RoomType.SINGLE, price: 100, status: RoomStatus.DIRTY, imageUrl: 'https://picsum.photos/400/300?random=4', description: 'Standard single room.' },
+  { roomId: 'r105', roomNumber: '105', type: RoomType.DOUBLE, price: 160, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=7', description: 'Modern double room with garden view.' },
+  { roomId: 'r106', roomNumber: '106', type: RoomType.SINGLE, price: 110, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=8', description: 'Quiet single room near the library.' },
+  
+  // Floor 2 - Deluxe & Business
   { roomId: 'r201', roomNumber: '201', type: RoomType.DELUXE, price: 220, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=5', description: 'Deluxe room with king size bed.' },
   { roomId: 'r202', roomNumber: '202', type: RoomType.DOUBLE, price: 150, status: RoomStatus.MAINTENANCE, imageUrl: 'https://picsum.photos/400/300?random=6', description: 'Double room (Under Maintenance).' },
+  { roomId: 'r203', roomNumber: '203', type: RoomType.DELUXE, price: 230, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=9', description: 'Corner deluxe room with panoramic view.' },
+  { roomId: 'r204', roomNumber: '204', type: RoomType.SUITE, price: 350, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=10', description: 'Executive suite with meeting area.' },
+  { roomId: 'r205', roomNumber: '205', type: RoomType.SINGLE, price: 100, status: RoomStatus.DIRTY, imageUrl: 'https://picsum.photos/400/300?random=11', description: 'Economic single room.' },
+  
+  // Floor 3 - Premium & Suites
+  { roomId: 'r301', roomNumber: '301', type: RoomType.SUITE, price: 400, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=12', description: 'Presidential style suite.' },
+  { roomId: 'r302', roomNumber: '302', type: RoomType.DELUXE, price: 250, status: RoomStatus.OCCUPIED, imageUrl: 'https://picsum.photos/400/300?random=13', description: 'Deluxe room with ocean theme.' },
+  { roomId: 'r303', roomNumber: '303', type: RoomType.DOUBLE, price: 180, status: RoomStatus.AVAILABLE, imageUrl: 'https://picsum.photos/400/300?random=14', description: 'High floor double room.' },
 ];
 
-// Generate some past bookings for reports
 const MOCK_BOOKINGS: Booking[] = [
+  // --- Past Bookings (History) ---
   {
     bookingId: 'b1',
     customerId: 'u4',
+    roomId: 'r102',
+    roomNumber: '102',
+    checkInDate: format(subMonths(new Date(), 2), 'yyyy-MM-dd'),
+    checkOutDate: format(subMonths(new Date(), 2), 'yyyy-MM-dd'),
+    status: BookingStatus.CHECKED_OUT,
+    totalAmount: 450,
+    createdAt: format(subMonths(new Date(), 3), 'yyyy-MM-dd')
+  },
+  {
+    bookingId: 'b_past_1',
+    customerId: 'u11', // Emily
+    roomId: 'r201',
+    roomNumber: '201',
+    checkInDate: format(subMonths(new Date(), 1), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(subMonths(new Date(), 1), 3), 'yyyy-MM-dd'),
+    status: BookingStatus.CHECKED_OUT,
+    totalAmount: 660,
+    createdAt: format(subMonths(new Date(), 2), 'yyyy-MM-dd')
+  },
+
+  // --- Current Active Bookings (Checked In) ---
+  // Matches OCCUPIED rooms: 102, 106, 203, 302
+  {
+    bookingId: 'b2',
+    customerId: 'u10', // John Smith
     roomId: 'r102',
     roomNumber: '102',
     checkInDate: format(new Date(), 'yyyy-MM-dd'),
@@ -30,6 +91,98 @@ const MOCK_BOOKINGS: Booking[] = [
     status: BookingStatus.CHECKED_IN,
     totalAmount: 450,
     createdAt: format(subMonths(new Date(), 1), 'yyyy-MM-dd')
+  },
+  {
+    bookingId: 'b3',
+    customerId: 'u13', // Jessica
+    roomId: 'r106',
+    roomNumber: '106',
+    checkInDate: format(addDays(new Date(), -1), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 2), 'yyyy-MM-dd'),
+    status: BookingStatus.CHECKED_IN,
+    totalAmount: 330,
+    createdAt: format(subMonths(new Date(), 1), 'yyyy-MM-dd')
+  },
+  {
+    bookingId: 'b4',
+    customerId: 'u14', // Harvey
+    roomId: 'r203',
+    roomNumber: '203',
+    checkInDate: format(new Date(), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 2), 'yyyy-MM-dd'),
+    status: BookingStatus.CHECKED_IN,
+    totalAmount: 460,
+    createdAt: format(addDays(new Date(), -5), 'yyyy-MM-dd')
+  },
+  {
+    bookingId: 'b5',
+    customerId: 'u15', // Louis
+    roomId: 'r302',
+    roomNumber: '302',
+    checkInDate: format(addDays(new Date(), -2), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 5), 'yyyy-MM-dd'),
+    status: BookingStatus.CHECKED_IN,
+    totalAmount: 1750,
+    createdAt: format(subMonths(new Date(), 1), 'yyyy-MM-dd')
+  },
+
+  // --- Future Bookings (Confirmed) ---
+  {
+    bookingId: 'b6',
+    customerId: 'u11', // Emily returning
+    roomId: 'r103',
+    roomNumber: '103',
+    checkInDate: format(addDays(new Date(), 5), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 10), 'yyyy-MM-dd'),
+    status: BookingStatus.CONFIRMED,
+    totalAmount: 1500,
+    createdAt: format(new Date(), 'yyyy-MM-dd')
+  },
+  {
+    bookingId: 'b7',
+    customerId: 'u12', // Michael Chen
+    roomId: 'r301',
+    roomNumber: '301',
+    checkInDate: format(addDays(new Date(), 10), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 12), 'yyyy-MM-dd'),
+    status: BookingStatus.CONFIRMED,
+    totalAmount: 800,
+    createdAt: format(addDays(new Date(), -2), 'yyyy-MM-dd')
+  },
+  {
+    bookingId: 'b8',
+    customerId: 'u17', // Donna
+    roomId: 'r201',
+    roomNumber: '201',
+    checkInDate: format(addDays(new Date(), 20), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 25), 'yyyy-MM-dd'),
+    status: BookingStatus.CONFIRMED,
+    totalAmount: 1100,
+    createdAt: format(subMonths(new Date(), 1), 'yyyy-MM-dd')
+  },
+
+  // --- Cancelled Bookings ---
+  {
+    bookingId: 'b9',
+    customerId: 'u16', // Rachel
+    roomId: 'r204',
+    roomNumber: '204',
+    checkInDate: format(addDays(new Date(), 2), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 3), 'yyyy-MM-dd'),
+    status: BookingStatus.CANCELLED,
+    totalAmount: 350,
+    createdAt: format(addDays(new Date(), -10), 'yyyy-MM-dd')
+  },
+  {
+    bookingId: 'b10',
+    customerId: 'u18', // Walter
+    roomId: 'r105',
+    roomNumber: '105',
+    checkInDate: format(addDays(new Date(), 1), 'yyyy-MM-dd'),
+    checkOutDate: format(addDays(new Date(), 4), 'yyyy-MM-dd'),
+    status: BookingStatus.CANCELLED,
+    totalAmount: 480,
+    createdAt: format(addDays(new Date(), -1), 'yyyy-MM-dd')
   }
 ];
 
@@ -143,12 +296,12 @@ class MockDatabaseService {
   getRevenueData(): { month: string; amount: number }[] {
     // Simulated aggregation
     return [
-      { month: 'Jan', amount: 4000 },
-      { month: 'Feb', amount: 3000 },
-      { month: 'Mar', amount: 5000 },
-      { month: 'Apr', amount: 4500 },
-      { month: 'May', amount: 6000 },
-      { month: 'Jun', amount: 5500 },
+      { month: 'Jan', amount: 14500 },
+      { month: 'Feb', amount: 12300 },
+      { month: 'Mar', amount: 18900 },
+      { month: 'Apr', amount: 16500 },
+      { month: 'May', amount: 21000 },
+      { month: 'Jun', amount: 19500 },
     ];
   }
 
