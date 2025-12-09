@@ -1,0 +1,5 @@
+{
+  "name": "hotel",
+  "description": "A comprehensive Hotel Management System featuring role-based dashboards for Customers, Receptionists, Housekeeping, and Admins. Includes AI-powered reporting and room management.",
+  "requestFramePermissions": []
+}
